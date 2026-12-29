@@ -24,18 +24,17 @@ export default function HomeHero() {
             <ThreeSilo />
           </div>
           <div className="hero-copy">
-            <span className="eyebrow">INDUSTRIAL STORAGE SOLUTIONS · INDIA</span>
+            <span className="eyebrow">Naye Bharat Ka Naya Silos
+</span>
             <div className="hero-bottom">
               <h1>
-                Built to store.
+                Modern Engineering. Precision Manufacturing. 
                 <br />
-                <em>Designed to last.</em>
+                <em>Smarter Storage Solutions.</em>
               </h1>
               <div className="hero-description">
                 <p>
-                  We shape dependable grain and industrial storage with modern
-                  engineering, precision manufacturing and the strength to serve
-                  a growing India.
+                  Advancing India's grain and industrial storage infrastructure with technologically advanced silo solutions, backed by world-class manufacturing capabilities.
                 </p>
                 <div className="hero-actions">
                   <Link className="btn hero-cta-primary" to="/solutions">
