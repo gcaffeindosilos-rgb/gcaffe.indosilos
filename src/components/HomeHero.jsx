@@ -13,7 +13,8 @@ export default function HomeHero() {
           playsInline
           aria-hidden="true"
         >
-          <source src="/17736790_3840_2160_30fps.mp4" type="video/mp4" />
+          <source src={`${import.meta.env.BASE_URL}hero-video.mp4`} type="video/mp4" />
+          <source src={`${import.meta.env.BASE_URL}17736790_3840_2160_30fps.mp4`} type="video/mp4" />
         </video>
         <div className="container hero-editorial">
           <div className="hero-art">
