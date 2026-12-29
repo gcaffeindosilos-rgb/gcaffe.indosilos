@@ -11,6 +11,7 @@ export default function HomeHero() {
           loop
           muted
           playsInline
+          preload="auto"
           aria-hidden="true"
         >
           <source src={`${import.meta.env.BASE_URL}hero-video.mp4`} type="video/mp4" />
