@@ -1,85 +1,357 @@
-import { BrowserRouter, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
-import Header from './components/Header';
-import Footer from './components/Footer';
-import HomeHero from './components/HomeHero';
-import home from './pages/index.json';
-import lbr from './pages/lbr-group.json';
-import contact from './pages/contact.json';
+import { useEffect, useRef, useState } from 'react';
+import animalFeedImage from '../assets/Animal Feed.jpeg';
+import biomassImage from '../assets/Biomass.jpeg';
+import cementImage from '../assets/Cement.jpeg';
+import chemicalsImage from '../assets/Chemicals.jpeg';
+import fieldImage from '../assets/field.png';
+import fertilisersImage from '../assets/Fertilisers.jpeg';
+import flourMillsImage from '../assets/Flour Mills.jpeg';
+import flyAshImage from '../assets/Fly Ash.jpeg';
+import grainFoodImage from '../assets/Grain and Food Processing.jpeg';
+import heroVideoAlt from '../assets/hero-video-sunset.mp4';
+import heroPoster from '../assets/hero-silos-poster.jpg';
+import heroVideo from '../assets/hero-video.mp4';
+import indoSilosLogo from '../assets/Indo-Silos-Logo.png';
+import industrialPowdersImage from '../assets/Industrial Powders.jpeg';
+import lalaBholaramImage from '../assets/Lala-Bholaram-Ji.webp';
+import mineralsImage from '../assets/Minerals.jpeg';
+import pulsesSeedsImage from '../assets/Pulses and Seeds.jpeg';
+import riceMillsImage from '../assets/Rice Mills.jpeg';
+import siloImage from '../assets/silo.png';
+import '../style.css';
 
-function stripPageWrapper(html) {
-  return html
-    .replace(/<section class="hero"[\s\S]*?<\/section>\s*/i, '')
-    .replace(/<div class="breadcrumbs">[\s\S]*?<\/div>\s*<\/div>\s*/i, '')
-    .replace(/<section class="cta">[\s\S]*?<\/section>\s*/i, '')
-}
+const applications = [
+  ['Grain & food processing', 'Agriculture', 'Storage applications for grain and food processing.', grainFoodImage],
+  ['Rice mills', 'Agriculture', 'Storage applications for rice milling operations.', riceMillsImage],
+  ['Flour mills', 'Agriculture', 'Bulk storage applications for flour mills.', flourMillsImage],
+  ['Pulses & seeds', 'Agriculture', 'Storage applications for pulses and seeds.', pulsesSeedsImage],
+  ['Cement', 'Industrial', 'Industrial bulk storage applications for cement.', cementImage],
+  ['Fly ash', 'Industrial', 'Industrial storage applications for fly ash.', flyAshImage],
+  ['Minerals', 'Industrial', 'Storage applications for mineral materials.', mineralsImage],
+  ['Fertilisers', 'Industrial', 'Storage applications for fertilisers.', fertilisersImage],
+  ['Chemicals', 'Industrial', 'Industrial bulk storage applications for chemicals.', chemicalsImage],
+  ['Animal feed', 'Agriculture', 'Storage applications for animal feed.', animalFeedImage],
+  ['Biomass', 'Industrial', 'Storage applications for biomass.', biomassImage],
+  ['Industrial powders', 'Industrial', 'Industrial bulk storage applications for industrial powders.', industrialPowdersImage],
+];
 
-function stripSectionCtas(html) {
-  return html
-    .replace(/<p[^>]*>\s*<a[^>]*class="[^"]*\bbtn\b[^"]*"[^>]*>[\s\S]*?<\/a>\s*<\/p>/gi, '')
-    .replace(/<section class="cta">[\s\S]*?<\/section>\s*/gi, '');
-}
+const heroChapters = ['Opening', 'Growing India', 'Engineering', 'Applications'];
+const heroVideos = [heroVideo, heroVideoAlt];
+const filters = [
+  ['All', 'All applications'],
+  ['Agriculture', 'Agriculture & food'],
+  ['Industrial', 'Industrial materials'],
+];
 
-function SinglePage() {
-  const location = useLocation();
+function App() {
+  const heroRef = useRef(null);
+  const cardsRef = useRef(null);
+  const videoRef = useRef(null);
+  const [heroVideoIndex, setHeroVideoIndex] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const [paused, setPaused] = useState(
+    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [filter, setFilter] = useState('All');
+  const [cardIndex, setCardIndex] = useState(0);
+  const [enquiryStatus, setEnquiryStatus] = useState('');
+  const [preparedEnquiry, setPreparedEnquiry] = useState('');
+  const [showDraft, setShowDraft] = useState(false);
+
+  const visibleApplications = applications.filter(
+    (application) => filter === 'All' || application[1] === filter,
+  );
 
   useEffect(() => {
-    const handler = (e) => {
-      const form = e.target.closest('form[data-demo]');
-      if (form) {
-        e.preventDefault();
-        window.alert('This is a front-end demo. Connect an email or CRM service to receive enquiries.');
-        form.reset();
-      }
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleChange = (event) => {
+      setReducedMotion(event.matches);
+      setPaused(event.matches);
     };
-    document.addEventListener('submit', handler);
-    return () => document.removeEventListener('submit', handler);
+    mediaQuery.addEventListener('change', handleChange);
+    return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
 
   useEffect(() => {
-    const sectionMap = {
-      '/about': 'about',
-      '/solutions': 'solutions',
-      '/manufacturing': 'manufacturing',
-      '/lbr-group': 'lbr-group',
-      '/contact': 'contact'
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    const hideOnError = () => {
+      video.style.display = 'none';
     };
-    if (location.hash) {
-      requestAnimationFrame(() => document.querySelector(location.hash)?.scrollIntoView());
-    } else if (sectionMap[location.pathname]) {
-      requestAnimationFrame(() => document.getElementById(sectionMap[location.pathname])?.scrollIntoView());
+    video.addEventListener('error', hideOnError);
+    if (paused || reducedMotion) {
+      video.pause();
     } else {
-      window.scrollTo(0, 0);
+      video.play().catch(() => {});
     }
-  }, [location.pathname, location.hash]);
 
-  let homeHtml = home.html.split('<div id="HOME_HERO_PLACEHOLDER"></div>')[1] || home.html;
-  homeHtml = stripSectionCtas(homeHtml)
-    .replace('<section class="section">', '<section class="section" id="about">')
-    .replace('<section class="section light">', '<section class="section light" id="solutions">')
-    .replace('<section class="section dark">', '<section class="section dark" id="manufacturing">');
+    return () => video.removeEventListener('error', hideOnError);
+  }, [paused, reducedMotion, heroVideoIndex]);
 
-  let lbrHtml = stripSectionCtas(stripPageWrapper(lbr.html))
-    .replace('<section class="section">', '<section class="section" id="lbr-group">');
-  let contactHtml = stripPageWrapper(contact.html)
-    .replace('<section class="section light">', '<section class="section light" id="contact">');
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return undefined;
+
+    const sticky = hero.querySelector('.hero-sticky');
+    const tank = hero.querySelector('.hero-silo');
+    const scenes = [...hero.querySelectorAll('.hero-scene')];
+    const chapters = [...hero.querySelectorAll('.chapter-track button')];
+    const chapterHandlers = [];
+    let queued = false;
+
+    const drawHero = () => {
+      const range = hero.offsetHeight - sticky.offsetHeight;
+      const progress = Math.max(0, Math.min(1, -hero.getBoundingClientRect().top / range)) * 3;
+      const active = Math.round(progress);
+      const mobile = window.innerWidth <= 700;
+      const positions = [0, 24, -24, 24];
+      const index = Math.min(2, Math.floor(progress));
+      const transition = Math.max(0, Math.min(1, (progress - index - 0.16) / 0.68));
+      const easedTransition = transition * transition * (3 - 2 * transition);
+      let position = positions[index] + (positions[index + 1] - positions[index]) * easedTransition;
+      const fade = Math.max(0, Math.min(1, (progress - 0.26) / 0.55));
+      const easedFade = fade * fade * (3 - 2 * fade);
+      let opacity = easedFade;
+
+      if (reducedMotion) {
+        position = positions[active];
+        opacity = active === 0 ? 0 : 1;
+      }
+      if (mobile) position = 0;
+
+      tank.style.opacity = opacity;
+      tank.style.transform = `translate(calc(-50% + ${position}vw),-50%) scale(${0.64 + 0.12 * opacity})`;
+      scenes.forEach((scene, sceneIndex) => {
+        const distance = Math.max(0, Math.min(1, (Math.abs(progress - sceneIndex) - 0.13) / 0.24));
+        const easedDistance = distance * distance * (3 - 2 * distance);
+        const visibility = reducedMotion ? (sceneIndex === active ? 1 : 0) : 1 - easedDistance;
+        scene.style.opacity = visibility;
+        scene.style.transform = `translateY(${reducedMotion ? 0 : (sceneIndex - progress) * 16}px)`;
+        scene.style.pointerEvents = sceneIndex === active ? 'auto' : 'none';
+        scene.setAttribute('aria-hidden', sceneIndex === active ? 'false' : 'true');
+        scene.querySelectorAll('a').forEach((link) => {
+          link.tabIndex = sceneIndex === active ? 0 : -1;
+        });
+      });
+      chapters.forEach((chapter, chapterIndex) => {
+        chapter.classList.toggle('active', chapterIndex === active);
+      });
+      queued = false;
+    };
+
+    const scheduleDraw = () => {
+      if (!queued) {
+        queued = true;
+        window.requestAnimationFrame(drawHero);
+      }
+    };
+    const jumpToChapter = (index) => {
+      const top = hero.offsetTop + (hero.offsetHeight - sticky.offsetHeight) * index / 3;
+      window.scrollTo({ top, behavior: reducedMotion ? 'instant' : 'smooth' });
+    };
+
+    window.addEventListener('scroll', scheduleDraw, { passive: true });
+    window.addEventListener('resize', scheduleDraw);
+    chapters.forEach((chapter, index) => {
+      const handler = () => jumpToChapter(index);
+      chapterHandlers.push(handler);
+      chapter.addEventListener('click', handler);
+    });
+    drawHero();
+
+    return () => {
+      window.removeEventListener('scroll', scheduleDraw);
+      window.removeEventListener('resize', scheduleDraw);
+      chapters.forEach((chapter, index) => {
+        chapter.removeEventListener('click', chapterHandlers[index]);
+      });
+    };
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (reducedMotion) return undefined;
+
+    document.body.classList.add('motion-enabled');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.09 },
+    );
+    document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
+
+    return () => {
+      observer.disconnect();
+      document.body.classList.remove('motion-enabled');
+    };
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (cardsRef.current) cardsRef.current.scrollTo({ left: 0, behavior: 'instant' });
+    setCardIndex(0);
+  }, [filter]);
+
+  const updateCardIndex = () => {
+    const cards = cardsRef.current;
+    if (!cards || !cards.children.length) return;
+    const firstCard = cards.children[0];
+    const extent = firstCard.offsetWidth + 16;
+    let index = Math.max(0, Math.min(visibleApplications.length - 1, Math.round(cards.scrollLeft / extent)));
+    if (cards.scrollLeft >= cards.scrollWidth - cards.clientWidth - 3) {
+      index = visibleApplications.length - 1;
+    }
+    setCardIndex(index);
+  };
+
+  const moveCard = (direction) => {
+    const cards = cardsRef.current;
+    if (!cards?.firstElementChild) return;
+    cards.scrollBy({
+      left: (cards.firstElementChild.offsetWidth + 16) * direction,
+      behavior: reducedMotion ? 'instant' : 'smooth',
+    });
+  };
+
+  const prepareEnquiry = (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const draft = [
+      'Indo Silos — Project enquiry',
+      `Name: ${data.get('name')}`,
+      `Company: ${data.get('company') || 'Not specified'}`,
+      `Email: ${data.get('email')}`,
+      `Phone: ${data.get('phone') || 'Not specified'}`,
+      '',
+      'Project requirements:',
+      data.get('requirements'),
+    ].join('\n');
+
+    setPreparedEnquiry(draft);
+    setShowDraft(false);
+    setEnquiryStatus('Your enquiry is ready to copy. Nothing has been sent.');
+  };
+
+  const resetEnquiry = () => {
+    setPreparedEnquiry('');
+    setShowDraft(false);
+    setEnquiryStatus('');
+  };
+
+  const copyEnquiry = async () => {
+    if (!preparedEnquiry) return;
+    try {
+      await navigator.clipboard.writeText(preparedEnquiry);
+      setEnquiryStatus('Enquiry copied. You can share it with the team.');
+    } catch {
+      setShowDraft(true);
+      setEnquiryStatus('Select and copy the prepared enquiry below.');
+    }
+  };
+
+  const closeMenu = () => setMenuOpen(false);
+  const progress = Math.round(((cardIndex + 1) / visibleApplications.length) * 100);
 
   return (
     <>
-      <Header isHome />
-      <HomeHero />
-      <main className="home-page">
-        <div dangerouslySetInnerHTML={{ __html: homeHtml }} />
-        <div dangerouslySetInnerHTML={{ __html: lbrHtml }} />
-        <div dangerouslySetInnerHTML={{ __html: contactHtml }} />
+      <header className="topbar">
+        <a className="brand" href="#home" aria-label="Indo Silos home"><img src={indoSilosLogo} alt="Indo Silos — Complete Storage Solutions" /></a>
+        <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="nav" onClick={() => setMenuOpen(!menuOpen)}>Menu</button>
+        <nav id="nav" className={menuOpen ? 'open' : ''} aria-label="Main navigation">
+          <a href="#home" onClick={closeMenu}>Home</a><a href="#about" onClick={closeMenu}>About us</a><a href="#solutions" onClick={closeMenu}>Solutions</a><a href="#manufacturing" onClick={closeMenu}>Manufacturing</a><a href="#lbr-group" onClick={closeMenu}>LBR Group</a><a href="#contact" className="button compact" onClick={closeMenu}>Contact us</a>
+        </nav>
+      </header>
+      <main>
+        <section className="hero-scroll" id="home" aria-label="Introduction" ref={heroRef}>
+          <div className="hero-sticky">
+            <div className="hero-backdrop"><div className="hero-poster" /><video ref={videoRef} autoPlay muted playsInline preload="metadata" aria-hidden="true" poster={heroPoster} src={heroVideos[heroVideoIndex]} onEnded={() => setHeroVideoIndex((index) => (index + 1) % heroVideos.length)} /></div>
+            <div className="hero-shade" /><div className="hero-lines" />
+            <div className="hero-silo"><img src={siloImage} alt="Galvanized Indo Silos storage silo" /></div>
+            <div className="hero-scene opening" data-scene="0"><div className="hero-copy"><h1>NAYE <em>BHARAT</em><br />KA<br />NAYA <em>TANK.</em></h1><p>Modern engineering. Precision manufacturing.<br />Smarter storage solutions.</p><a className="button" href="#hero-story">Discover Indo Silos</a></div></div>
+            <div className="hero-scene left scene" data-scene="1" aria-hidden="true"><div className="hero-copy"><h2>Built for a<br /><em>growing India.</em></h2><p>Modern silo solutions for the evolving needs of agriculture, food processing and industrial bulk storage.</p></div></div>
+            <div className="hero-scene right scene" data-scene="2" aria-hidden="true"><div className="hero-copy"><h2>Precision in<br /><em>every detail.</em></h2><p>Engineering-led design meets modern manufacturing capabilities to create dependable storage infrastructure.</p></div></div>
+            <div className="hero-scene left scene" data-scene="3" aria-hidden="true"><div className="hero-copy"><h2>One vision.<br /><em>Many industries.</em></h2><p>From grain to industrial materials, explore the diverse applications of Indo Silos.</p><a className="button" href="#solutions">Explore solutions</a></div></div>
+            <div className="hero-bottom">
+              <span className="scroll-cue"><span /> Scroll to discover</span>
+              <div className="chapter-track" aria-label="Hero chapters">{heroChapters.map((chapter, index) => <button key={chapter} data-jump={index} className={index === 0 ? 'active' : ''} aria-label={chapter} />)}</div>
+              <button className="text-button" aria-label={paused ? 'Play background motion' : 'Pause background motion'} onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
+            </div>
+          </div>
+          {[0, 1, 2, 3].map((chapter) => <div key={chapter} className="hero-snap" id={chapter === 1 ? 'hero-story' : undefined} style={{ '--chapter': chapter }} aria-hidden="true" />)}
+        </section>
+
+        <section className="about section" id="about">
+          <div className="container about-grid">
+            <div className="section-copy reveal"><h2>Engineering the future<br />of <em>bulk storage.</em></h2><p>Indo Silos is an LBR Group company focused on agricultural and industrial bulk storage. Our approach brings together modern engineering and manufacturing to serve a growing India.</p><a href="#solutions" className="text-link">Discover our applications <span>↗</span></a></div>
+            <div className="about-photo reveal"><img src={fieldImage} alt="Illustrative Indo Silos storage facility in a field" /></div>
+          </div>
+        </section>
+
+        <section className="solutions section" id="solutions">
+          <div className="container">
+            <div className="section-head reveal"><div><h2>Storage for every kind<br />of <em>industry.</em></h2></div><p>Explore the applications of Indo Silos across agricultural produce, food processing and industrial materials.</p></div>
+            <div className="filter-bar" aria-label="Filter applications">{filters.map(([value, label]) => <button key={value} className={`filter${filter === value ? ' active' : ''}`} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div>
+          </div>
+          <div className="carousel-region" aria-label="Storage applications">
+            <div className="cards" ref={cardsRef} onScroll={updateCardIndex}>
+              {visibleApplications.map(([name, , description, image]) => <article className="app-card" key={name}><div className="app-photo" aria-hidden="true" style={{ backgroundImage: `url("${image}")`, backgroundPosition: 'center', backgroundSize: 'cover' }} /><div className="app-shade" aria-hidden="true" /><div className="app-content"><h3>{name}</h3><p>{description}</p></div></article>)}
+            </div>
+          </div>
+          <div className="container carousel-bottom"><div className="card-progress" role="progressbar" aria-label="Application carousel progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div><p className="card-count">{cardIndex + 1} / {visibleApplications.length}</p><div className="arrow-controls"><button aria-label="Previous application" disabled={cardIndex === 0} onClick={() => moveCard(-1)}>←</button><button aria-label="Next application" disabled={cardIndex >= visibleApplications.length - 1} onClick={() => moveCard(1)}>→</button></div></div>
+        </section>
+
+        <section className="section manufacturing" id="manufacturing">
+          <div className="container"><div className="manufacture-panel reveal"><div className="manufacture-copy"><h2>Built on precision.<br /><em>Driven by technology.</em></h2><div className="manufacture-text"><h3>Engineering-led design</h3><p>An approach shaped around the functional and operational requirements of different industries.</p></div></div><div className="manufacture-image" role="img" aria-label="Illustrative galvanized steel grain storage silos and conveyor infrastructure" /></div></div>
+        </section>
+
+        <section className="section approach">
+          <div className="container"><div className="section-head reveal"><div><h2>The foundation of<br /><em>better storage.</em></h2></div></div><div className="approach-grid">
+            <article className="reveal"><div className="line-symbol symbol-a" /><h3>Engineering-led</h3><p>Approaches shaped around practical operational requirements.</p></article>
+            <article className="reveal"><div className="line-symbol symbol-b" /><h3>Advanced manufacturing</h3><p>Precision machinery and modern production capabilities.</p></article>
+            <article className="reveal"><div className="line-symbol symbol-c" /><h3>Diverse applications</h3><p>Storage solutions across agricultural and industrial uses.</p></article>
+            <article className="reveal"><div className="line-symbol symbol-d" /><h3>Group-backed strength</h3><p>Supported by the industrial experience of LBR Group.</p></article>
+          </div></div>
+        </section>
+
+        <section className="legacy section" id="lbr-group">
+          <div className="container legacy-grid reveal"><div className="legacy-copy"><h2>A Legacy of Strength.<br /><em>A Vision for Tomorrow.</em></h2><p>Indo Silos is part of <strong>LBR Group</strong>, an Indian business group with an industrial legacy dating back to 1967.</p><p>Built on decades of manufacturing experience, business relationships and entrepreneurial vision, LBR Group brings together diverse businesses across steel manufacturing, industrial storage, infrastructure and allied sectors.</p><p>With a growing portfolio of companies and manufacturing capabilities, the Group continues to expand its presence across industries while remaining committed to quality, innovation and long-term value creation.</p><p className="legacy-tagline"><strong>Strength Unified. Progress Together.</strong></p><a className="text-link" href="https://lbrgroup.co/" target="_blank" rel="noopener"><strong>Explore LBR Group</strong> <span aria-hidden="true">→</span></a></div><div className="legacy-visual"><img src={lalaBholaramImage} alt="Portrait of Lala Bholaram Ji" /></div></div>
+        </section>
+
+        <section className="contact section" id="contact">
+          <div className="container contact-grid">
+            <div className="contact-intro reveal"><h2>Visit or contact<br /><em>Indo Silos.</em></h2><p>Share your project requirements, and our team will help you find the right storage solution.</p><dl className="contact-details"><div><dt>Address</dt><dd><strong>Indo Silos</strong><br />[Office Address]</dd></div><div><dt>Phone</dt><dd>[Contact Number]</dd></div><div><dt>Email</dt><dd>[Email Address]</dd></div><div><dt>Open</dt><dd>Monday to Saturday, 10 am to 7 pm</dd></div></dl></div>
+            <form className="enquiry-form reveal" id="enquiry-form" onSubmit={prepareEnquiry} onInput={resetEnquiry}>
+              <h3>Send an enquiry</h3>
+              <div className="enquiry-fields">
+                <label>Full name <input type="text" name="name" placeholder="Your name" autoComplete="name" required /></label>
+                <label>Company <input type="text" name="company" placeholder="Company name" autoComplete="organization" /></label>
+                <label>Email <input type="email" name="email" placeholder="Your email" autoComplete="email" required /></label>
+                <label>Phone <input type="tel" name="phone" placeholder="Contact number" autoComplete="tel" /></label>
+                <label className="full-field">Project requirements <textarea name="requirements" rows="4" placeholder="Tell us about your storage requirements" required /></label>
+              </div>
+              <button className="button" type="submit">Prepare enquiry</button>
+              <p className="form-note">Prototype only. Enquiries are not sent until a live inbox is connected.</p>
+              <div className="enquiry-result" hidden={!enquiryStatus}><p role="status">{enquiryStatus}</p><button className="text-link" type="button" onClick={copyEnquiry}>Copy enquiry</button><textarea rows="5" readOnly hidden={!showDraft} aria-label="Prepared enquiry" value={preparedEnquiry} /></div>
+            </form>
+          </div>
+        </section>
       </main>
-      <Footer />
+      <footer className="site-footer">
+        <div className="container footer-main"><div className="footer-brand"><a className="brand" href="#home" aria-label="Indo Silos home"><img src={indoSilosLogo} alt="Indo Silos — Complete Storage Solutions" /></a><p>Modern engineering. Precision manufacturing. Smarter storage solutions. An LBR Group company.</p></div><div className="footer-links"><h3>Explore</h3><a href="#about">About us</a><a href="#solutions">Solutions</a><a href="#manufacturing">Manufacturing</a><a href="#lbr-group">LBR Group</a></div><div className="footer-links"><h3>Get in touch</h3><a href="#contact">Contact Indo Silos</a><a href="#enquiry-form">Project enquiries</a><a href="https://lbrgroup.co/" target="_blank" rel="noopener">LBR Group website</a></div></div>
+        <div className="container footer-bottom"><p>© 2026 Indo Silos. All rights reserved.</p><p>Design concept · Imagery is illustrative</p><a href="#home">Back to top</a></div>
+      </footer>
     </>
   );
 }
 
-function Layout() {
-  return <SinglePage />;
-}
-
-export default function App(){return <BrowserRouter><Layout/></BrowserRouter>}
+export default App;
