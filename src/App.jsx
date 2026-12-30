@@ -8,7 +8,6 @@ import fertilisersImage from '../assets/Fertilisers.jpeg';
 import flourMillsImage from '../assets/Flour Mills.jpeg';
 import flyAshImage from '../assets/Fly Ash.jpeg';
 import grainFoodImage from '../assets/Grain and Food Processing.jpeg';
-import heroVideoAlt from '../assets/hero-video-sunset.mp4';
 import heroPoster from '../assets/hero-silos-poster.jpg';
 import heroVideo from '../assets/hero-video.mp4';
 import indoSilosLogo from '../assets/Indo-Silos-Logo.png';
@@ -36,7 +35,6 @@ const applications = [
 ];
 
 const heroChapters = ['Opening', 'Growing India', 'Engineering', 'Applications'];
-const heroVideos = [heroVideo, heroVideoAlt];
 const filters = [
   ['All', 'All applications'],
   ['Agriculture', 'Agriculture & food'],
@@ -47,7 +45,6 @@ function App() {
   const heroRef = useRef(null);
   const cardsRef = useRef(null);
   const videoRef = useRef(null);
-  const [heroVideoIndex, setHeroVideoIndex] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(
     () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   );
@@ -90,7 +87,7 @@ function App() {
     }
 
     return () => video.removeEventListener('error', hideOnError);
-  }, [paused, reducedMotion, heroVideoIndex]);
+  }, [paused, reducedMotion]);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -274,7 +271,20 @@ function App() {
       <main>
         <section className="hero-scroll" id="home" aria-label="Introduction" ref={heroRef}>
           <div className="hero-sticky">
-            <div className="hero-backdrop"><div className="hero-poster" /><video ref={videoRef} autoPlay muted playsInline preload="metadata" aria-hidden="true" poster={heroPoster} src={heroVideos[heroVideoIndex]} onEnded={() => setHeroVideoIndex((index) => (index + 1) % heroVideos.length)} /></div>
+            <div className="hero-backdrop">
+              <div className="hero-poster" />
+              <video
+                ref={videoRef}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                aria-hidden="true"
+                poster={heroPoster}
+                src={heroVideo}
+              />
+            </div>
             <div className="hero-shade" /><div className="hero-lines" />
             <div className="hero-silo"><img src={siloImage} alt="Galvanized Indo Silos storage silo" /></div>
             <div className="hero-scene opening" data-scene="0"><div className="hero-copy"><h1>NAYE <em>BHARAT</em><br />KA<br />NAYA <em>TANK.</em></h1><p>Modern engineering. Precision manufacturing.<br />Smarter storage solutions.</p><a className="button" href="#hero-story">Discover Indo Silos</a></div></div>
