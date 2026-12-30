@@ -75,6 +75,8 @@ function App() {
   const [enquiryStatus, setEnquiryStatus] = useState('');
   const [preparedEnquiry, setPreparedEnquiry] = useState('');
   const [showDraft, setShowDraft] = useState(false);
+  const [aboutExpanded, setAboutExpanded] = useState(false);
+  const [manufacturingExpanded, setManufacturingExpanded] = useState(false);
 
   const visibleApplications = applications.filter(
     (application) => filter === 'All' || application[1] === filter,
@@ -305,7 +307,7 @@ function App() {
             </div>
             <div className="hero-shade" /><div className="hero-lines" />
             <div className="hero-silo"><img src={siloImage} alt="Galvanized Indo Silos storage silo" /></div>
-            <div className="hero-scene opening" data-scene="0"><div className="hero-copy"><h1>NAYE <em>BHARAT</em><br />KA<br />NAYA <em>TANK</em></h1><p>Modern engineering. Precision manufacturing.<br />Smarter storage solutions.</p><a className="button" href="#hero-story">Discover Indo Silos</a></div></div>
+            <div className="hero-scene opening" data-scene="0"><div className="hero-copy"><h1>NAYE <em>BHARAT</em><br />KA<br />NAYA <em>TANK</em></h1><p>Modern engineering, Precision manufacturing<br />Smarter storage solutions.</p><a className="button" href="#hero-story">Discover Indo Silos</a></div></div>
             <div className="hero-scene left scene" data-scene="1" aria-hidden="true"><div className="hero-copy"><h2>Built for a<br /><em>growing India</em></h2><p>Modern silo solutions for the evolving needs of agriculture, food processing and industrial bulk storage.</p></div></div>
             <div className="hero-scene right scene" data-scene="2" aria-hidden="true"><div className="hero-copy"><h2>Precision in<br /><em>every detail</em></h2><p>Engineering-led design meets modern manufacturing capabilities to create dependable storage infrastructure.</p></div></div>
             <div className="hero-scene left scene" data-scene="3" aria-hidden="true"><div className="hero-copy"><h2>One vision<br /><em>Many industries</em></h2><p>From grain to industrial materials, explore the diverse applications of Indo Silos.</p><a className="button" href="#solutions">Explore solutions</a></div></div>
@@ -320,14 +322,36 @@ function App() {
 
         <section className="about section" id="about">
           <div className="container about-grid">
-            <div className="section-copy reveal"><h2>Engineering the future<br />of <em>bulk storage</em></h2><p>Indo Silos is an LBR Group company focused on agricultural and industrial bulk storage. Our approach brings together modern engineering and manufacturing to serve a growing India.</p><a href="#solutions" className="text-link">Discover our applications <span>↗</span></a></div>
+            <div className="section-copy reveal">
+              <h2>Engineering the future<br />of <em>bulk storage</em></h2>
+              <p id="about-description">
+                Indo Silos is an LBR Group company dedicated to advancing grain storage infrastructure and industrial bulk storage through modern engineering, precision manufacturing and technologically advanced silo solutions.
+                {aboutExpanded && (
+                  <>
+                    <br /><br />
+                    We specialise in the manufacturing of storage silos designed to meet the diverse requirements of grain, food processing and industrial sectors. With a focus on manufacturing excellence, engineering precision and dependable storage infrastructure, we aim to support efficient, organised and reliable storage operations across industries.
+                    <br /><br />
+                    From agricultural produce to industrial materials, Indo Silos is committed to creating storage solutions that serve the evolving needs of a growing India.
+                  </>
+                )}
+              </p>
+              <button
+                type="button"
+                className="text-link content-toggle"
+                aria-expanded={aboutExpanded}
+                aria-controls="about-description"
+                onClick={() => setAboutExpanded(!aboutExpanded)}
+              >
+                {aboutExpanded ? 'Read less' : 'Read more'} <span aria-hidden="true">{aboutExpanded ? '−' : '+'}</span>
+              </button>
+            </div>
             <div className="about-photo reveal"><img src={fieldImage} alt="Illustrative Indo Silos storage facility in a field" /></div>
           </div>
         </section>
 
         <section className="solutions section" id="solutions">
           <div className="container">
-            <div className="section-head reveal"><div><h2>Storage for every kind<br />of <em>industry</em></h2></div><p>Explore the applications of Indo Silos across agricultural produce, food processing and industrial materials.</p></div>
+            <div className="section-head reveal"><div><h2>Storage for every kind<br />of <em>industry</em></h2></div><p>Every industry has distinct storage requirements. Indo Silos focuses on delivering silo solutions designed to accommodate a wide range of bulk materials and applications.</p></div>
             <div className="filter-bar" aria-label="Filter applications">{filters.map(([value, label]) => <button key={value} className={`filter${filter === value ? ' active' : ''}`} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div>
           </div>
           <div className="carousel-region" aria-label="Storage applications">
@@ -339,25 +363,54 @@ function App() {
         </section>
 
         <section className="section manufacturing" id="manufacturing">
-          <div className="container"><div className="manufacture-panel reveal"><div className="manufacture-copy"><h2>Built on precision<br /><em>Driven by technology</em></h2><div className="manufacture-text"><h3>Engineering-led design</h3><p>An approach shaped around the functional and operational requirements of different industries.</p></div></div><div className="manufacture-image" role="img" aria-label="Illustrative galvanized steel grain storage silos and conveyor infrastructure" /></div></div>
+          <div className="container">
+            <div className="manufacture-panel reveal">
+              <div className="manufacture-copy">
+                <h2>Built on precision<br /><em>Driven by technology</em></h2>
+                <div className="manufacture-text">
+                  <p id="manufacturing-description">
+                    At Indo Silos, manufacturing excellence begins with the strength of our infrastructure.
+                    {manufacturingExpanded && (
+                      <>
+                        <br /><br />
+                        Backed by LBR Group's industrial capabilities, our manufacturing facilities are equipped with advanced precision machinery and sophisticated production technologies. These specialised capabilities, still relatively uncommon in India, reflect our commitment to bringing greater precision, consistency and quality to silo manufacturing.
+                        <br /><br />
+                        We believe that dependable storage infrastructure begins with the quality of its engineering and the precision of its manufacturing.
+                      </>
+                    )}
+                  </p>
+                  <button
+                    type="button"
+                    className="text-link content-toggle"
+                    aria-expanded={manufacturingExpanded}
+                    aria-controls="manufacturing-description"
+                    onClick={() => setManufacturingExpanded(!manufacturingExpanded)}
+                  >
+                    {manufacturingExpanded ? 'Read less' : 'Read more'} <span aria-hidden="true">{manufacturingExpanded ? '−' : '+'}</span>
+                  </button>
+                </div>
+              </div>
+              <div className="manufacture-image" role="img" aria-label="Illustrative galvanized steel grain storage silos and conveyor infrastructure" />
+            </div>
+          </div>
         </section>
 
         <section className="section approach">
-          <div className="container"><div className="section-head reveal"><div><h2>The foundation of<br /><em>better storage</em></h2></div></div><div className="approach-grid">
-            <article className="reveal"><div className="line-symbol symbol-a" /><h3>Engineering-led</h3><p>Approaches shaped around practical operational requirements.</p></article>
-            <article className="reveal"><div className="line-symbol symbol-b" /><h3>Advanced manufacturing</h3><p>Precision machinery and modern production capabilities.</p></article>
-            <article className="reveal"><div className="line-symbol symbol-c" /><h3>Diverse applications</h3><p>Storage solutions across agricultural and industrial uses.</p></article>
-            <article className="reveal"><div className="line-symbol symbol-d" /><h3>Group-backed strength</h3><p>Supported by the industrial experience of LBR Group.</p></article>
+          <div className="container"><div className="section-head reveal"><div><h2>Suggested supporting <br /><em>Highlights</em></h2></div><p>Use actual factory photographs, machinery, production processes and facility walkthroughs. This should be one of the strongest visual sections of the website.</p></div><div className="approach-grid">
+            <article className="reveal"><div className="line-symbol symbol-a" /><h3>Advanced Manufacturing Infrastructure</h3><p>Approaches shaped around practical operational requirements.</p></article>
+            <article className="reveal"><div className="line-symbol symbol-b" /><h3>Precision Machinery</h3><p>Precision machinery and modern production capabilities.</p></article>
+            <article className="reveal"><div className="line-symbol symbol-c" /><h3>Modern Production Technologies</h3><p>Storage solutions across agricultural and industrial uses.</p></article>
+            <article className="reveal"><div className="line-symbol symbol-d" /><h3>Focus on Manufacturing Excellence</h3><p>Supported by the industrial experience of LBR Group.</p></article>
           </div></div>
         </section>
 
         <section className="legacy section" id="lbr-group">
-          <div className="container legacy-grid reveal"><div className="legacy-copy"><h2>A Legacy of Strength<br /><em>A Vision for Tomorrow</em></h2><p>Indo Silos is part of <strong>LBR Group</strong>, an Indian business group with an industrial legacy dating back to 1967.</p><p>Built on decades of manufacturing experience, business relationships and entrepreneurial vision, LBR Group brings together diverse businesses across steel manufacturing, industrial storage, infrastructure and allied sectors.</p><p>With a growing portfolio of companies and manufacturing capabilities, the Group continues to expand its presence across industries while remaining committed to quality, innovation and long-term value creation.</p><p className="legacy-tagline"><strong>Strength Unified. Progress Together.</strong></p><a className="text-link" href="https://lbrgroup.co/" target="_blank" rel="noopener"><strong>Explore LBR Group</strong> <span aria-hidden="true">→</span></a></div><div className="legacy-visual"><img src={lalaBholaramImage} alt="Portrait of Lala Bholaram Ji" /></div></div>
+          <div className="container legacy-grid reveal"><div className="legacy-copy"><h2>A Legacy of Strength<br /><em>A Vision for Tomorrow</em></h2><p>Indo Silos is part of <a href="https://lbrgroup.co/" target="_blank" rel="noopener noreferrer"><strong>LBR Group</strong></a>, an Indian business group with an industrial legacy dating back to 1967.</p><p>Built on decades of manufacturing experience, business relationships and entrepreneurial vision, LBR Group brings together diverse businesses across steel manufacturing, industrial storage, infrastructure and allied sectors.</p><p>With a growing portfolio of companies and manufacturing capabilities, the Group continues to expand its presence across industries while remaining committed to quality, innovation and long-term value creation.</p><p className="legacy-tagline"><strong>Strength Unified. Progress Together.</strong></p><a className="text-link" href="https://lbrgroup.co/" target="_blank" rel="noopener"><strong>Explore LBR Group</strong> <span aria-hidden="true">→</span></a></div><div className="legacy-visual"><img src={lalaBholaramImage} alt="Portrait of Lala Bholaram Ji" /></div></div>
         </section>
 
         <section className="contact section" id="contact">
           <div className="container contact-grid">
-            <div className="contact-intro reveal"><h2>Visit or contact<br /><em>Indo Silos</em></h2><p>Share your project requirements, and our team will help you find the right storage solution.</p><dl className="contact-details"><div><dt>Address</dt><dd><strong>Indo Silos</strong><br />[Office Address]</dd></div><div><dt>Phone</dt><dd>[Contact Number]</dd></div><div><dt>Email</dt><dd>[Email Address]</dd></div><div><dt>Open</dt><dd>Monday to Saturday, 10 am to 7 pm</dd></div></dl></div>
+            <div className="contact-intro reveal"><h2>Visit or contact<br /><em>Indo Silos</em></h2><p>Share your project requirements, and our team will help you find the right storage solution.</p><dl className="contact-details"><div><dt>Address</dt><dd><strong>Indo Silos</strong><br />[Office Address]</dd></div><div><dt>Phone</dt><dd>[Contact Number]</dd></div><div><dt>Email</dt><dd>info@indosilos.com</dd></div><div><dt>Open</dt><dd>Monday to Saturday, 10 am to 7 pm</dd></div></dl></div>
             <form className="enquiry-form reveal" id="enquiry-form" onSubmit={prepareEnquiry} onInput={resetEnquiry}>
               <h3>Send an enquiry</h3>
               <div className="enquiry-fields">
@@ -374,7 +427,7 @@ function App() {
         </section>
       </main>
       <footer className="site-footer">
-        <div className="container footer-main"><div className="footer-brand"><a className="brand" href="#home" aria-label="Indo Silos home"><img src={indoSilosLogo} alt="Indo Silos — Complete Storage Solutions" /></a><p>Modern engineering. Precision manufacturing. Smarter storage solutions. An LBR Group company.</p></div><div className="footer-links"><h3>Explore</h3><a href="#about">About us</a><a href="#solutions">Solutions</a><a href="#manufacturing">Manufacturing</a><a href="#lbr-group">LBR Group</a></div><div className="footer-links"><h3>Get in touch</h3><a href="#contact">Contact Indo Silos</a><a href="#enquiry-form">Project enquiries</a><a href="https://lbrgroup.co/" target="_blank" rel="noopener">LBR Group website</a><div className="footer-socials" aria-label="Social media">{socialProfiles.map(({ name, className, mark, href }) => href ? <a key={name} className={className} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>{mark}</a> : <span key={name} className={className} role="img" aria-label={`${name} link will be added later`} title={`${name} link will be added later`}>{mark}</span>)}</div></div></div>
+        <div className="container footer-main"><div className="footer-brand"><a className="brand" href="#home" aria-label="Indo Silos home"><img src={indoSilosLogo} alt="Indo Silos — Complete Storage Solutions" /></a><p>Modern engineering, Precision manufacturing Smarter storage solutions, An LBR Group company.</p></div><div className="footer-links"><h3>Explore</h3><a href="#about">About us</a><a href="#solutions">Solutions</a><a href="#manufacturing">Manufacturing</a><a href="#lbr-group">LBR Group</a></div><div className="footer-links"><h3>Get in touch</h3><a href="#contact">Contact Indo Silos</a><a href="#enquiry-form">Project enquiries</a><a href="https://lbrgroup.co/" target="_blank" rel="noopener">LBR Group website</a><div className="footer-socials" aria-label="Social media">{socialProfiles.map(({ name, className, mark, href }) => href ? <a key={name} className={className} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>{mark}</a> : <span key={name} className={className} role="img" aria-label={`${name} link will be added later`} title={`${name} link will be added later`}>{mark}</span>)}</div></div></div>
         <div className="container footer-bottom"><p>© 2026 Indo Silos. All rights reserved.</p><a href="https://gcaffe.org/" target="_blank" rel="noopener noreferrer">Powered By G Caffe</a><a href="#home">Back to top</a></div>
       </footer>
     </>
