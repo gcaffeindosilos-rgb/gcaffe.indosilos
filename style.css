@@ -246,3 +246,49 @@ h1,h2,h3,.hero-scene h1,.about .section-copy h2,.footer-links h3{font-weight:600
   font-weight: 600;
   line-height: 1.05
 }
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 3px
+}
+
+.footer-socials a,
+.footer-socials span {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid #514a43;
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: color .2s, border-color .2s
+}
+
+.footer-socials a:hover {
+  color: var(--orange-light);
+  border-color: var(--orange)
+}
+
+.footer-socials svg {
+  display: block;
+  width: 18px;
+  height: 18px
+}
+
+.footer-socials .social-facebook {
+  font-size: 1.25rem
+}
+
+.footer-socials .social-linkedin {
+  font-size: .75rem;
+  letter-spacing: -.08em
+}
+
+.footer-socials .social-youtube {
+  font-size: .8rem
+}
