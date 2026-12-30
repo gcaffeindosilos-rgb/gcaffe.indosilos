@@ -350,7 +350,6 @@ function App() {
                 <label className="full-field">Project requirements <textarea name="requirements" rows="4" placeholder="Tell us about your storage requirements" required /></label>
               </div>
               <button className="button" type="submit">Prepare enquiry</button>
-              <p className="form-note">Prototype only. Enquiries are not sent until a live inbox is connected.</p>
               <div className="enquiry-result" hidden={!enquiryStatus}><p role="status">{enquiryStatus}</p><button className="text-link" type="button" onClick={copyEnquiry}>Copy enquiry</button><textarea rows="5" readOnly hidden={!showDraft} aria-label="Prepared enquiry" value={preparedEnquiry} /></div>
             </form>
           </div>
@@ -358,7 +357,7 @@ function App() {
       </main>
       <footer className="site-footer">
         <div className="container footer-main"><div className="footer-brand"><a className="brand" href="#home" aria-label="Indo Silos home"><img src={indoSilosLogo} alt="Indo Silos — Complete Storage Solutions" /></a><p>Modern engineering. Precision manufacturing. Smarter storage solutions. An LBR Group company.</p></div><div className="footer-links"><h3>Explore</h3><a href="#about">About us</a><a href="#solutions">Solutions</a><a href="#manufacturing">Manufacturing</a><a href="#lbr-group">LBR Group</a></div><div className="footer-links"><h3>Get in touch</h3><a href="#contact">Contact Indo Silos</a><a href="#enquiry-form">Project enquiries</a><a href="https://lbrgroup.co/" target="_blank" rel="noopener">LBR Group website</a></div></div>
-        <div className="container footer-bottom"><p>© 2026 Indo Silos. All rights reserved.</p><p>Design concept · Imagery is illustrative</p><a href="#home">Back to top</a></div>
+        <div className="container footer-bottom"><p>© 2026 Indo Silos. All rights reserved.</p><a href="https://gcaffe.org/" target="_blank" rel="noopener noreferrer">Powered By G Caffe</a><a href="#home">Back to top</a></div>
       </footer>
     </>
   );

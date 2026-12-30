@@ -134,7 +134,6 @@ html{scroll-snap-type:y mandatory;scroll-padding-top:0}
 .enquiry-form input:focus,.enquiry-form textarea:focus{outline:2px solid var(--orange);border-color:var(--orange)}
 .enquiry-form input::placeholder,.enquiry-form textarea::placeholder{color:#a09a95}
 .enquiry-form>.button{margin-top:21px;width:100%}
-.enquiry-form .form-note{font-size:.82rem;margin-top:12px;line-height:1.4;color:#b3aca6}
 .enquiry-result{margin-top:16px;padding-top:12px;border-top:1px solid #46403a}
 .enquiry-result p{font-size:.93rem;margin:0;line-height:1.45}
 .enquiry-result .text-link{margin-top:8px;padding:5px 0;border:0;border-bottom:1px solid var(--orange);border-radius:0;background:transparent}
@@ -238,3 +237,12 @@ h1,h2,h3,.hero-scene h1,.about .section-copy h2,.footer-links h3{font-weight:600
 .solutions .app-content h3{font-size:clamp(1.5rem, 2.7vw, 2.35rem);font-weight:600}
 .solutions .app-content p{font-size:1rem;max-width:none}
 @media(max-width:700px){.solutions .app-content{width:auto}.solutions .app-content h3{font-size:1.5rem}}
+.section .section-copy h2,
+.section .section-head h2,
+.section .manufacture-copy h2,
+.section .legacy-copy h2,
+.section .contact-intro h2 {
+  font-size: clamp(1.7rem, 3.8vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05
+}
