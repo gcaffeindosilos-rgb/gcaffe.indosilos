@@ -39,25 +39,6 @@ const filters = [
   ['Agriculture', 'Agriculture & food'],
   ['Industrial', 'Industrial materials'],
 ];
-const socialProfiles = [
-  {
-    name: 'Instagram',
-    className: 'social-instagram',
-    mark: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5" />
-        <circle cx="12" cy="12" r="4" />
-        <circle cx="18" cy="6" r="1" fill="currentColor" stroke="none" />
-      </svg>
-    ),
-    href: '',
-  },
-  { name: 'Facebook', className: 'social-facebook', mark: 'f', href: '' },
-  { name: 'LinkedIn', className: 'social-linkedin', mark: 'in', href: '' },
-  { name: 'YouTube', className: 'social-youtube', mark: '▶', href: '' },
-  { name: 'X', className: 'social-x', mark: 'X', href: '' },
-];
-
 function App() {
   const heroRef = useRef(null);
   const cardsRef = useRef(null);
@@ -431,7 +412,7 @@ function App() {
         </section>
       </main>
       <footer className="site-footer">
-        <div className="container footer-main"><div className="footer-brand"><a className="brand" href="#home" aria-label="Indo Silos home"><img src={indoSilosLogo} alt="Indo Silos — Complete Storage Solutions" /></a><p>Modern engineering, Precision manufacturing Smarter storage solutions, An LBR Group company.</p></div><div className="footer-links"><h3>Explore</h3><a href="#about">About us</a><a href="#solutions">Solutions</a><a href="#manufacturing">Manufacturing</a><a href="#lbr-group">LBR Group</a></div><div className="footer-links"><h3>Get in touch</h3><a href="#contact">Contact Indo Silos</a><a href="#enquiry-form">Project enquiries</a><a href="https://lbrgroup.co/" target="_blank" rel="noopener">LBR Group website</a><div className="footer-socials" aria-label="Social media">{socialProfiles.map(({ name, className, mark, href }) => href ? <a key={name} className={className} href={href} target="_blank" rel="noopener noreferrer" aria-label={name} title={name}>{mark}</a> : <span key={name} className={className} role="img" aria-label={`${name} link will be added later`} title={`${name} link will be added later`}>{mark}</span>)}</div></div></div>
+        <div className="container footer-main"><div className="footer-brand"><a className="brand" href="#home" aria-label="Indo Silos home"><img src={indoSilosLogo} alt="Indo Silos — Complete Storage Solutions" /></a><p>Modern engineering, Precision manufacturing Smarter storage solutions, An LBR Group company.</p></div><div className="footer-links"><h3>Explore</h3><a href="#about">About us</a><a href="#solutions">Solutions</a><a href="#manufacturing">Manufacturing</a><a href="#lbr-group">LBR Group</a></div><div className="footer-links"><h3>Get in touch</h3><a href="#contact">Contact Indo Silos</a><a href="#enquiry-form">Project enquiries</a><a href="https://lbrgroup.co/" target="_blank" rel="noopener">LBR Group website</a></div></div>
         <div className="container footer-bottom"><p>© 2026 Indo Silos. All rights reserved.</p><a href="https://gcaffe.org/" target="_blank" rel="noopener noreferrer">Powered By G Caffe</a><a href="#home">Back to top</a></div>
       </footer>
     </>
