@@ -307,17 +307,24 @@ function App() {
             </div>
             <div className="hero-shade" /><div className="hero-lines" />
             <div className="hero-silo"><img src={siloImage} alt="Galvanized Indo Silos storage silo" /></div>
-            <div className="hero-scene opening" data-scene="0"><div className="hero-copy"><h1>NAYE <em>BHARAT</em><br />KA<br />NAYA <em>TANK</em></h1><p>Modern engineering, Precision manufacturing<br />Smarter storage solutions.</p><a className="button" href="#hero-story">Discover Indo Silos</a></div></div>
+            <div className="hero-scene opening" data-scene="0">
+              <div className="hero-copy">
+                <h1>NAYE <em>BHARAT</em><br />KA<br />NAYA <em>TANK</em></h1>
+                <p>Modern engineering, Precision manufacturing<br />Smarter storage solutions.</p>
+                <div className="hero-actions">
+                  <a className="button" href="#hero-story">Discover Indo Silos</a>
+                </div>
+              </div>
+            </div>
             <div className="hero-scene left scene" data-scene="1" aria-hidden="true"><div className="hero-copy"><h2>Built for a<br /><em>growing India</em></h2><p>Modern silo solutions for the evolving needs of agriculture, food processing and industrial bulk storage.</p></div></div>
             <div className="hero-scene right scene" data-scene="2" aria-hidden="true"><div className="hero-copy"><h2>Precision in<br /><em>every detail</em></h2><p>Engineering-led design meets modern manufacturing capabilities to create dependable storage infrastructure.</p></div></div>
             <div className="hero-scene left scene" data-scene="3" aria-hidden="true"><div className="hero-copy"><h2>One vision<br /><em>Many industries</em></h2><p>From grain to industrial materials, explore the diverse applications of Indo Silos.</p><a className="button" href="#solutions">Explore solutions</a></div></div>
             <div className="hero-bottom">
-              <span className="scroll-cue"><span /> Scroll to discover</span>
               <div className="chapter-track" aria-label="Hero chapters">{heroChapters.map((chapter, index) => <button key={chapter} data-jump={index} className={index === 0 ? 'active' : ''} aria-label={chapter} />)}</div>
               <button className="text-button" aria-label={paused ? 'Play background motion' : 'Pause background motion'} onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
             </div>
           </div>
-          {[0, 1, 2, 3].map((chapter) => <div key={chapter} className="hero-snap" id={chapter === 1 ? 'hero-story' : undefined} style={{ '--chapter': chapter }} aria-hidden="true" />)}
+          {[0, 1, 2, 3].map((chapter) => <div key={chapter} className="hero-snap" id={chapter === 1 ? 'hero-story' : undefined} style={{ '--chapter': chapter, top: `${chapter * (100 / 3)}svh` }} aria-hidden="true" />)}
         </section>
 
         <section className="about section" id="about">
