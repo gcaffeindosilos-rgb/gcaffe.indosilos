@@ -8,7 +8,6 @@ import fertilisersImage from '../assets/Fertilisers.jpeg';
 import flourMillsImage from '../assets/Flour Mills.jpeg';
 import flyAshImage from '../assets/Fly Ash.jpeg';
 import grainFoodImage from '../assets/Grain and Food Processing.jpeg';
-import heroPoster from '../assets/hero-silos-poster.jpg';
 import heroVideo from '../assets/hero-video.mp4';
 import indoSilosLogo from '../assets/Indo-Silos-Logo.png';
 import industrialPowdersImage from '../assets/Industrial Powders.jpeg';
@@ -292,7 +291,6 @@ function App() {
         <section className="hero-scroll" id="home" aria-label="Introduction" ref={heroRef}>
           <div className="hero-sticky">
             <div className="hero-backdrop">
-              <div className="hero-poster" />
               <video
                 ref={videoRef}
                 autoPlay
@@ -301,7 +299,6 @@ function App() {
                 playsInline
                 preload="metadata"
                 aria-hidden="true"
-                poster={heroPoster}
                 src={heroVideo}
               />
             </div>
