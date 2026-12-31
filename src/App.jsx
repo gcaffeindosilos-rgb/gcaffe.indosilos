@@ -429,7 +429,7 @@ function App() {
               <div><dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=81%20Functional%20Industrial%20Estate%2C%20Patparganj%2C%20East%20Delhi%2C%20110092%2C%20India" target="_blank" rel="noopener noreferrer"><strong>Indo Silos</strong><br />81, Functional Industrial Estate, Patparganj, East Delhi- 110092, India</a></dd></div>
               <div><dt>Phone</dt><dd><a href="tel:+919999123013">+91 9999123013</a></dd></div>
               <div><dt>Email</dt><dd><a href="mailto:info@indosilos.com">info@indosilos.com</a></dd></div>
-              <div><dt>Open</dt><dd>Monday to Saturday, 10 am to 7 pm</dd></div>
+              <div><dt>Office Time</dt><dd>Monday to Saturday, 10 am to 7 pm</dd></div>
             </dl></div>
             <form className="enquiry-form reveal" id="enquiry-form" onSubmit={prepareEnquiry} onInput={resetEnquiry}>
               <h3>Send an enquiry</h3>
