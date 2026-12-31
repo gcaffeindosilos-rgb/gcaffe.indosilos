@@ -305,7 +305,7 @@ function App() {
             <div className="hero-scene left scene" data-scene="3" aria-hidden="true"><div className="hero-copy"><h2>One vision<br /><em>Many industries</em></h2><p>From grain to industrial materials, explore the diverse applications of Indo Silos.</p><a className="button" href="#solutions">Explore solutions</a></div></div>
             <div className="hero-bottom">
               <div className="chapter-track" aria-label="Hero chapters">{heroChapters.map((chapter, index) => <button key={chapter} data-jump={index} className={index === 0 ? 'active' : ''} aria-label={chapter} />)}</div>
-              <button className="text-button" aria-label={paused ? 'Play background motion' : 'Pause background motion'} onClick={() => setPaused(!paused)}>{paused ? 'Play motion' : 'Pause motion'}</button>
+              <button className="text-button" aria-label={paused ? 'Play background video' : 'Pause background video'} onClick={() => setPaused(!paused)}>{paused ? 'Play Video' : 'Pause Video'}</button>
             </div>
           </div>
           {[0, 1, 2, 3].map((chapter) => <div key={chapter} className="hero-snap" id={chapter === 1 ? 'hero-story' : undefined} style={{ '--chapter': chapter, top: `${chapter * (100 / 3)}svh` }} aria-hidden="true" />)}
@@ -342,7 +342,7 @@ function App() {
 
         <section className="solutions section" id="solutions">
           <div className="container">
-            <div className="section-head reveal"><div><h2>Storage for every kind<br />of <em>industry</em></h2></div><p>Every industry has distinct storage requirements. Indo Silos focuses on delivering silo solutions designed to accommodate a wide range of bulk materials and applications.</p></div>
+            <div className="section-head solutions-head reveal"><div><h2>Storage for every kind<br />of <em>industry</em></h2></div><p>Every industry has distinct storage requirements. Indo Silos focuses on delivering silo solutions designed to accommodate a wide range of bulk materials and applications.</p></div>
             <div className="filter-bar" aria-label="Filter applications">{filters.map(([value, label]) => <button key={value} className={`filter${filter === value ? ' active' : ''}`} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div>
           </div>
           <div className="carousel-region" aria-label="Storage applications">
@@ -389,7 +389,7 @@ function App() {
         </section>
 
         <section className="section approach">
-          <div className="container"><div className="section-head reveal"><div><h2>Suggested supporting <br /><em>Highlights</em></h2></div><p>Use actual factory photographs, machinery, production processes and facility walkthroughs. This should be one of the strongest visual sections of the website.</p></div><div className="approach-grid">
+          <div className="container"><div className="section-head approach-head reveal"><div><h2>Suggested supporting <br /><em>Highlights</em></h2></div><p>Use actual factory photographs, machinery, production processes and facility walkthroughs. This should be one of the strongest visual sections of the website.</p></div><div className="approach-grid">
             <article className="reveal"><div className="line-symbol symbol-a" /><h3>Advanced Manufacturing Infrastructure</h3><p>Approaches shaped around practical operational requirements.</p></article>
             <article className="reveal"><div className="line-symbol symbol-b" /><h3>Precision Machinery</h3><p>Precision machinery and modern production capabilities.</p></article>
             <article className="reveal"><div className="line-symbol symbol-c" /><h3>Modern Production Technologies</h3><p>Storage solutions across agricultural and industrial uses.</p></article>

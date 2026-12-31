@@ -2207,6 +2207,25 @@ h3,
   padding-bottom: 0
 }
 
+.solutions .solutions-head {
+  display: block
+}
+
+.solutions .solutions-head>p {
+  max-width: 560px;
+  margin-top: 18px
+}
+
+.approach .approach-head {
+  display: block
+}
+
+.approach .approach-head>p {
+  max-width: 560px;
+  margin-top: 18px
+}
+
+
 .hero-backdrop video {
   filter: brightness(.96) saturate(.9) sepia(.08)
 }
