@@ -455,7 +455,6 @@ button.content-toggle {
 
 .about-photo {
   position: relative;
-  aspect-ratio: 1.1;
   overflow: hidden;
   background: #282724;
   box-shadow: 20px 20px 0 var(--orange)
@@ -463,8 +462,7 @@ button.content-toggle {
 
 .about-photo img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: auto;
   display: block
 }
 
@@ -1083,7 +1081,6 @@ button.content-toggle {
   }
 
   .about-photo {
-    aspect-ratio: 1.35;
     box-shadow: 10px 10px 0 var(--orange)
   }
 
@@ -1590,28 +1587,64 @@ html {
 }
 
 .legacy-visual {
-  height: clamp(340px, 62vh, 570px);
+  min-height: clamp(340px, 42vh, 430px);
   min-width: 0;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  background: #262323;
-  border: 1px solid #51453b;
-  box-shadow: 18px 18px 0 var(--orange)
+  padding: clamp(20px, 3vw, 34px);
+  background: #f7f9fc;
+  border: 1px solid #dce4ef;
+  box-shadow: 12px 12px 0 var(--orange)
 }
 
-.legacy-visual img {
-  width: 100%;
-  height: 100%;
+.legacy-visual .group-logo {
+  width: min(100%, 210px);
+  height: 86px;
   display: block;
   object-fit: contain;
   object-position: center
 }
 
-.legacy-visual:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(160deg, #ff680018, transparent 50%, #08080855)
+.group-tagline {
+  margin: 7px 0 20px;
+  color: #173b6c;
+  font-size: .7rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-align: center;
+  text-transform: uppercase
+}
+
+.group-companies {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px
+}
+
+.group-company {
+  flex: 0 1 calc((100% - 20px) / 3);
+  min-width: 0;
+  min-height: 78px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e4eaf1;
+  border-radius: 4px
+}
+
+.group-company img {
+  width: 100%;
+  height: 78px;
+  display: block;
+  object-fit: cover;
+  object-position: center
 }
 
 .contact.section {
@@ -1929,8 +1962,8 @@ h3,
   }
 
   .legacy-visual {
-    height: 280px;
-    box-shadow: 10px 10px 0 var(--orange)
+    min-height: 340px;
+    box-shadow: 8px 8px 0 var(--orange)
   }
 
   .contact>.contact-grid {
@@ -2056,10 +2089,18 @@ h3,
   width: 100%;
   height: clamp(350px, 58vh, 550px);
   min-width: 0;
-  background: #25211c url('assets/industry-grid.png') 81% 100%/auto 300% no-repeat;
+  background: #25211c;
   border: 1px solid #423a34;
   overflow: hidden;
   box-shadow: 18px 18px 0 var(--orange)
+}
+
+.manufacture-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: right center
 }
 
 @media(max-width:700px) {

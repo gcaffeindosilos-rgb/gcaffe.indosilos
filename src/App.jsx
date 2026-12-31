@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
+import aboutImage from '../assets/about image.png';
 import animalFeedImage from '../assets/Animal Feed.jpeg';
 import biomassImage from '../assets/Biomass.jpeg';
 import cementImage from '../assets/Cement.jpeg';
 import chemicalsImage from '../assets/Chemicals.jpeg';
-import fieldImage from '../assets/field.png';
 import fertilisersImage from '../assets/Fertilisers.jpeg';
 import flourMillsImage from '../assets/Flour Mills.jpeg';
 import flyAshImage from '../assets/Fly Ash.jpeg';
@@ -11,7 +11,13 @@ import grainFoodImage from '../assets/Grain and Food Processing.jpeg';
 import heroVideo from '../assets/hero-video.mp4';
 import indoSilosLogo from '../assets/Indo-Silos-Logo.png';
 import industrialPowdersImage from '../assets/Industrial Powders.jpeg';
-import lalaBholaramImage from '../assets/Lala-Bholaram-Ji.webp';
+import manufacturingImage from '../assets/Manufacturing image.png';
+import daduPipesLogo from '../assets/Dadupipes-Logo.webp';
+import daduRealtyLogo from '../assets/Dadu-Realty-Logo.webp';
+import dplStarLogo from '../assets/DPL-Star-Logo.webp';
+import lbrGroupLogo from '../assets/LBR-Group-Logo.webp';
+import larkLogo from '../assets/Lark-Logo.webp';
+import mtplLogo from '../assets/MTPL-Logo.webp';
 import mineralsImage from '../assets/Minerals.jpeg';
 import pulsesSeedsImage from '../assets/Pulses and Seeds.jpeg';
 import riceMillsImage from '../assets/Rice Mills.jpeg';
@@ -330,7 +336,7 @@ function App() {
                 {aboutExpanded ? 'Read less' : 'Read more'} <span aria-hidden="true">{aboutExpanded ? '−' : '+'}</span>
               </button>
             </div>
-            <div className="about-photo reveal"><img src={fieldImage} alt="Illustrative Indo Silos storage facility in a field" /></div>
+            <div className="about-photo reveal"><img src={aboutImage} alt="Indo Silos grain storage silos surrounded by agricultural and industrial materials" /></div>
           </div>
         </section>
 
@@ -375,7 +381,9 @@ function App() {
                   </button>
                 </div>
               </div>
-              <div className="manufacture-image" role="img" aria-label="Illustrative galvanized steel grain storage silos and conveyor infrastructure" />
+              <div className="manufacture-image">
+                <img src={manufacturingImage} alt="Indo Silos manufacturing facility with storage silo, steel coils and production equipment" />
+              </div>
             </div>
           </div>
         </section>
@@ -390,12 +398,39 @@ function App() {
         </section>
 
         <section className="legacy section" id="lbr-group">
-          <div className="container legacy-grid reveal"><div className="legacy-copy"><h2>A Legacy of Strength<br /><em>A Vision for Tomorrow</em></h2><p>Indo Silos is part of <a href="https://lbrgroup.co/" target="_blank" rel="noopener noreferrer"><strong>LBR Group</strong></a>, an Indian business group with an industrial legacy dating back to 1967.</p><p>Built on decades of manufacturing experience, business relationships and entrepreneurial vision, LBR Group brings together diverse businesses across steel manufacturing, industrial storage, infrastructure and allied sectors.</p><p>With a growing portfolio of companies and manufacturing capabilities, the Group continues to expand its presence across industries while remaining committed to quality, innovation and long-term value creation.</p><p className="legacy-tagline"><strong>Strength Unified. Progress Together.</strong></p><a className="text-link" href="https://lbrgroup.co/" target="_blank" rel="noopener"><strong>Explore LBR Group</strong> <span aria-hidden="true">→</span></a></div><div className="legacy-visual"><img src={lalaBholaramImage} alt="Portrait of Lala Bholaram Ji" /></div></div>
+          <div className="container legacy-grid reveal">
+            <div className="legacy-copy">
+              <h2>A Legacy of Strength<br /><em>A Vision for Tomorrow</em></h2>
+              <p>Indo Silos is part of <a href="https://lbrgroup.co/" target="_blank" rel="noopener noreferrer"><strong>LBR Group</strong></a>, an Indian business group with an industrial legacy dating back to 1967.</p>
+              <p>Built on decades of manufacturing experience, business relationships and entrepreneurial vision, LBR Group brings together diverse businesses across steel manufacturing, industrial storage, infrastructure and allied sectors.</p>
+              <p>With a growing portfolio of companies and manufacturing capabilities, the Group continues to expand its presence across industries while remaining committed to quality, innovation and long-term value creation.</p>
+              <p className="legacy-tagline"><strong>Strength Unified. Progress Together.</strong></p>
+              <a className="text-link" href="https://lbrgroup.co/" target="_blank" rel="noopener"><strong>Explore LBR Group</strong> <span aria-hidden="true">→</span></a>
+            </div>
+            <div className="legacy-visual" aria-label="LBR Group companies">
+              <a href="https://www.lbrgroup.co/" target="_blank" rel="noopener noreferrer" aria-label="Visit LBR Group website">
+                <img className="group-logo" src={lbrGroupLogo} alt="LBR Group" />
+              </a>
+              <p className="group-tagline">Diversified growth. A stronger tomorrow.</p>
+              <div className="group-companies">
+                <a className="group-company" href="https://www.dadupipes.com/" target="_blank" rel="noopener noreferrer"><img src={daduPipesLogo} alt="Dadu Pipes" /></a>
+                <a className="group-company" href="https://dplstar.com/" target="_blank" rel="noopener noreferrer"><img src={dplStarLogo} alt="DPL Star" /></a>
+                <a className="group-company" href="https://maniramtubes.com/" target="_blank" rel="noopener noreferrer"><img src={mtplLogo} alt="Maniram Tubes Private Limited" /></a>
+                <a className="group-company" href="https://dadurealty.com/" target="_blank" rel="noopener noreferrer"><img src={daduRealtyLogo} alt="Dadu Realty" /></a>
+                <div className="group-company"><img src={larkLogo} alt="Lark" /></div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <section className="contact section" id="contact">
           <div className="container contact-grid">
-            <div className="contact-intro reveal"><h2>Visit or contact<br /><em>Indo Silos</em></h2><p>Share your project requirements, and our team will help you find the right storage solution.</p><dl className="contact-details"><div><dt>Address</dt><dd><strong>Indo Silos</strong><br />[Office Address]</dd></div><div><dt>Phone</dt><dd>[Contact Number]</dd></div><div><dt>Email</dt><dd>info@indosilos.com</dd></div><div><dt>Open</dt><dd>Monday to Saturday, 10 am to 7 pm</dd></div></dl></div>
+            <div className="contact-intro reveal"><h2>Visit or contact<br /><em>Indo Silos</em></h2><p>Share your project requirements, and our team will help you find the right storage solution.</p><dl className="contact-details">
+              <div><dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=81%20Functional%20Industrial%20Estate%2C%20Patparganj%2C%20East%20Delhi%2C%20110092%2C%20India" target="_blank" rel="noopener noreferrer"><strong>Indo Silos</strong><br />81, Functional Industrial Estate, Patparganj, East Delhi- 110092, India</a></dd></div>
+              <div><dt>Phone</dt><dd><a href="tel:+919999123013">+91 9999123013</a></dd></div>
+              <div><dt>Email</dt><dd><a href="mailto:info@indosilos.com">info@indosilos.com</a></dd></div>
+              <div><dt>Open</dt><dd>Monday to Saturday, 10 am to 7 pm</dd></div>
+            </dl></div>
             <form className="enquiry-form reveal" id="enquiry-form" onSubmit={prepareEnquiry} onInput={resetEnquiry}>
               <h3>Send an enquiry</h3>
               <div className="enquiry-fields">
@@ -413,7 +448,7 @@ function App() {
       </main>
       <footer className="site-footer">
         <div className="container footer-main"><div className="footer-brand"><a className="brand" href="#home" aria-label="Indo Silos home"><img src={indoSilosLogo} alt="Indo Silos — Complete Storage Solutions" /></a><p>Modern engineering, Precision manufacturing Smarter storage solutions, An LBR Group company.</p></div><div className="footer-links"><h3>Explore</h3><a href="#about">About us</a><a href="#solutions">Solutions</a><a href="#manufacturing">Manufacturing</a><a href="#lbr-group">LBR Group</a></div><div className="footer-links"><h3>Get in touch</h3><a href="#contact">Contact Indo Silos</a><a href="#enquiry-form">Project enquiries</a><a href="https://lbrgroup.co/" target="_blank" rel="noopener">LBR Group website</a></div></div>
-        <div className="container footer-bottom"><p>© 2026 Indo Silos. All rights reserved.</p><a href="https://gcaffe.org/" target="_blank" rel="noopener noreferrer">Powered By G Caffe</a><a href="#home">Back to top</a></div>
+        <div className="container footer-bottom"><p>© {new Date().getFullYear()} Indo Silos. All rights reserved.</p><a href="https://gcaffe.org/" target="_blank" rel="noopener noreferrer">Powered By G Caffe</a><a href="#home">Back to top</a></div>
       </footer>
     </>
   );
