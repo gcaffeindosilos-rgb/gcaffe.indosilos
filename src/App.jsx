@@ -293,7 +293,7 @@ function App() {
             <div className="hero-silo"><img src={siloImage} alt="Galvanized Indo Silos storage silo" /></div>
             <div className="hero-scene opening" data-scene="0">
               <div className="hero-copy">
-                <h1>NAYE <em>BHARAT</em><br />KA<br />NAYA <em>TANK</em></h1>
+                <h1>NAYE <em>BHARAT</em><br />KA<br />NAYA <em>SILOS</em></h1>
                 <p>Modern engineering, Precision manufacturing<br />Smarter storage solutions.</p>
                 <div className="hero-actions">
                   <a className="button" href="#hero-story">Discover Indo Silos</a>
