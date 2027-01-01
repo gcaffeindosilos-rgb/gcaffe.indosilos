@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import aboutImage from '../assets/about image.png';
+import aboutImage from '../assets/about.webp';
 import animalFeedImage from '../assets/Animal Feed.jpeg';
 import biomassImage from '../assets/Biomass.jpeg';
 import cementImage from '../assets/Cement.jpeg';
@@ -11,6 +11,10 @@ import grainFoodImage from '../assets/Grain and Food Processing.jpeg';
 import heroVideo from '../assets/hero-video.mp4';
 import indoSilosLogo from '../assets/Indo-Silos-Logo.png';
 import industrialPowdersImage from '../assets/Industrial Powders.jpeg';
+import advancedManufacturingIcon from '../assets/Advanced Manufacturing Infrastructure.png';
+import focusManufacturingIcon from '../assets/Focus on Manufacturing Excellence.png';
+import modernProductionIcon from '../assets/Modern Production Technologies.png';
+import precisionMachineryIcon from '../assets/Precision Machinery.png';
 import manufacturingImage from '../assets/Manufacturing image.png';
 import daduPipesLogo from '../assets/Dadupipes-Logo.webp';
 import daduRealtyLogo from '../assets/Dadu-Realty-Logo.webp';
@@ -390,10 +394,26 @@ function App() {
 
         <section className="section approach">
           <div className="container"><div className="section-head approach-head reveal"><div><h2>Suggested supporting <br /><em>Highlights</em></h2></div><p>Use actual factory photographs, machinery, production processes and facility walkthroughs. This should be one of the strongest visual sections of the website.</p></div><div className="approach-grid">
-            <article className="reveal"><div className="line-symbol symbol-a" /><h3>Advanced Manufacturing Infrastructure</h3><p>Approaches shaped around practical operational requirements.</p></article>
-            <article className="reveal"><div className="line-symbol symbol-b" /><h3>Precision Machinery</h3><p>Precision machinery and modern production capabilities.</p></article>
-            <article className="reveal"><div className="line-symbol symbol-c" /><h3>Modern Production Technologies</h3><p>Storage solutions across agricultural and industrial uses.</p></article>
-            <article className="reveal"><div className="line-symbol symbol-d" /><h3>Focus on Manufacturing Excellence</h3><p>Supported by the industrial experience of LBR Group.</p></article>
+            <article className="reveal">
+              <img className="highlight-image" src={advancedManufacturingIcon} alt="Advanced manufacturing infrastructure" />
+              <h3>Advanced Manufacturing Infrastructure</h3>
+              <p>Approaches shaped around practical operational requirements.</p>
+            </article>
+            <article className="reveal">
+              <img className="highlight-image" src={precisionMachineryIcon} alt="Precision machinery" />
+              <h3>Precision Machinery</h3>
+              <p>Precision machinery and modern production capabilities.</p>
+            </article>
+            <article className="reveal">
+              <img className="highlight-image" src={modernProductionIcon} alt="Modern production technologies" />
+              <h3>Modern Production Technologies</h3>
+              <p>Storage solutions across agricultural and industrial uses.</p>
+            </article>
+            <article className="reveal">
+              <img className="highlight-image" src={focusManufacturingIcon} alt="Focus on manufacturing excellence" />
+              <h3>Focus on Manufacturing Excellence</h3>
+              <p>Supported by the industrial experience of LBR Group.</p>
+            </article>
           </div></div>
         </section>
 
