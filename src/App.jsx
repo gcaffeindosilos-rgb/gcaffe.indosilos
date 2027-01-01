@@ -15,7 +15,7 @@ import advancedManufacturingIcon from '../assets/Advanced Manufacturing Infrastr
 import focusManufacturingIcon from '../assets/Focus on Manufacturing Excellence.png';
 import modernProductionIcon from '../assets/Modern Production Technologies.png';
 import precisionMachineryIcon from '../assets/Precision Machinery.png';
-import manufacturingImage from '../assets/Manufacturing image.png';
+import manufacturingSectionImage from '../assets/bg.webp';
 import daduPipesLogo from '../assets/Dadupipes-Logo.webp';
 import daduRealtyLogo from '../assets/Dadu-Realty-Logo.webp';
 import dplStarLogo from '../assets/DPL-Star-Logo.webp';
@@ -386,14 +386,14 @@ function App() {
                 </div>
               </div>
               <div className="manufacture-image">
-                <img src={manufacturingImage} alt="Indo Silos manufacturing facility with storage silo, steel coils and production equipment" />
+                <img src={manufacturingSectionImage} alt="Indo Silos manufacturing facility" />
               </div>
             </div>
           </div>
         </section>
 
         <section className="section approach">
-          <div className="container"><div className="section-head approach-head reveal"><div><h2>Suggested supporting <br /><em>Highlights</em></h2></div><p>Use actual factory photographs, machinery, production processes and facility walkthroughs. This should be one of the strongest visual sections of the website.</p></div><div className="approach-grid">
+          <div className="container"><div className="section-head approach-head reveal"><div><h2>The capabilities behind<br /><em>every silo.</em></h2></div></div><div className="approach-grid">
             <article className="reveal">
               <img className="highlight-image" src={advancedManufacturingIcon} alt="Advanced manufacturing infrastructure" />
               <h3>Advanced Manufacturing Infrastructure</h3>
