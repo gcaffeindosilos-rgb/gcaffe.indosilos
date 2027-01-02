@@ -412,7 +412,7 @@ function App() {
             </article>
             <article className="reveal">
               <img className="highlight-image" src={precisionMachineryIcon} alt="Precision machinery" />
-              <h3>Superior Precision Machinery</h3>
+              <h3>Superior Precision<br />Machinery</h3>
               <p>Precision machinery and modern production capabilities.</p>
             </article>
             <article className="reveal">
