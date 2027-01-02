@@ -273,7 +273,18 @@ function App() {
     <>
       <header className="topbar">
         <a className="brand" href="#home" aria-label="Indo Silos home"><img src={indoSilosLogo} alt="Indo Silos — Complete Storage Solutions" /></a>
-        <button className="menu-toggle" aria-expanded={menuOpen} aria-controls="nav" onClick={() => setMenuOpen(!menuOpen)}>Menu</button>
+        <button
+          className={`menu-toggle${menuOpen ? ' open' : ''}`}
+          type="button"
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={menuOpen}
+          aria-controls="nav"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+          <span aria-hidden="true" />
+        </button>
         <nav id="nav" className={menuOpen ? 'open' : ''} aria-label="Main navigation">
           <a href="#home" onClick={closeMenu}>Home</a><a href="#about" onClick={closeMenu}>About us</a><a href="#solutions" onClick={closeMenu}>Solutions</a><a href="#manufacturing" onClick={closeMenu}>Manufacturing</a><a href="#lbr-group" onClick={closeMenu}>LBR Group</a><a href="#contact" className="button compact" onClick={closeMenu}>Contact us</a>
         </nav>
@@ -401,7 +412,7 @@ function App() {
             </article>
             <article className="reveal">
               <img className="highlight-image" src={precisionMachineryIcon} alt="Precision machinery" />
-              <h3>Precision Machinery</h3>
+              <h3>Precision Engineering Machinery</h3>
               <p>Precision machinery and modern production capabilities.</p>
             </article>
             <article className="reveal">
@@ -445,7 +456,7 @@ function App() {
 
         <section className="contact section" id="contact">
           <div className="container contact-grid">
-            <div className="contact-intro reveal"><h2>Visit or contact<br /><em>Indo Silos</em></h2><p>Share your project requirements, and our team will help you find the right storage solution.</p><dl className="contact-details">
+            <div className="contact-intro reveal"><h2>Get in Touch with<br /><em>Indo Silos</em></h2><p>Share your project requirements, and our team will help you find the right storage solution.</p><dl className="contact-details">
               <div><dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&query=81%20Functional%20Industrial%20Estate%2C%20Patparganj%2C%20East%20Delhi%2C%20110092%2C%20India" target="_blank" rel="noopener noreferrer"><strong>Indo Silos</strong><br />81, Functional Industrial Estate, Patparganj, East Delhi- 110092, India</a></dd></div>
               <div><dt>Phone</dt><dd><a href="tel:+919999123013">+91 9999123013</a></dd></div>
               <div><dt>Email</dt><dd><a href="mailto:info@indosilos.com">info@indosilos.com</a></dd></div>
@@ -460,7 +471,7 @@ function App() {
                 <label>Phone <input type="tel" name="phone" placeholder="Contact number" autoComplete="tel" /></label>
                 <label className="full-field">Project requirements <textarea name="requirements" rows="4" placeholder="Tell us about your storage requirements" required /></label>
               </div>
-              <button className="button" type="submit">Prepare enquiry</button>
+              <button className="button" type="submit">Send an enquiry</button>
               <div className="enquiry-result" hidden={!enquiryStatus}><p role="status">{enquiryStatus}</p><button className="text-link" type="button" onClick={copyEnquiry}>Copy enquiry</button><textarea rows="5" readOnly hidden={!showDraft} aria-label="Prepared enquiry" value={preparedEnquiry} /></div>
             </form>
           </div>

@@ -927,12 +927,38 @@ button.content-toggle {
   }
 
   .menu-toggle {
-    display: block;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
     background: transparent;
     border: 1px solid #555;
-    padding: 8px 12px;
+    border-radius: 4px
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #fff;
     border-radius: 2px;
-    font-size: .88rem
+    transition: transform .22s ease, opacity .18s ease
+  }
+
+  .menu-toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg)
+  }
+
+  .menu-toggle.open span:nth-child(2) {
+    opacity: 0
+  }
+
+  .menu-toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg)
   }
 
   nav {
